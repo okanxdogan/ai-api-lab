@@ -1,0 +1,134 @@
+# What is an API? and How to Use It
+
+## 📌 What is an API?
+
+API (Application Programming Interface) is an interface that allows different software systems to communicate with each other.
+
+Simply put:
+
+> API = A bridge that enables programs to exchange data
+
+With an API, you can:
+
+* Fetch data from external services
+* Connect your application to other systems
+* Build automation workflows
+
+---
+
+## 🔧 How Does an API Work?
+
+APIs typically operate over the HTTP protocol.
+
+Common HTTP methods:
+
+* **GET** → Retrieve data
+* **POST** → Send data
+* **PUT/PATCH** → Update data
+* **DELETE** → Remove data
+
+---
+
+## 🔄 Basic Flow
+
+1. Client (your code) sends a request to the API
+2. API processes the request
+3. API returns a response (usually JSON)
+
+Example:
+
+```json id="2v3f5l"
+{
+  "name": "Okan",
+  "age": 19
+}
+```
+
+---
+
+## 🧪 Using APIs with Python
+
+The most commonly used library: `requests`
+
+### Example GET request:
+
+```python id="6x9r2p"
+import requests
+
+response = requests.get("https://api.example.com/data")
+
+if response.status_code == 200:
+    data = response.json()
+    print(data)
+```
+
+---
+
+### Example POST request:
+
+```python id="9p4k1s"
+import requests
+
+payload = {
+    "name": "Okan",
+    "age": 19
+}
+
+response = requests.post("https://api.example.com/users", json=payload)
+
+print(response.json())
+```
+
+---
+
+## 🔐 What is an API Key?
+
+Many APIs use an **API key** for authentication.
+
+This key:
+
+* Identifies you
+* Grants access permissions
+
+### Example usage:
+
+```python id="3n7t8q"
+headers = {
+    "Authorization": "Bearer YOUR_API_KEY"
+}
+
+response = requests.get("https://api.example.com/data", headers=headers)
+```
+
+⚠️ Never expose your API keys publicly. Store them in a `.env` file.
+
+---
+
+## 📦 Types of APIs
+
+* **REST API** → Most common (HTTP-based)
+* **GraphQL** → Flexible data querying
+* **WebSocket** → Real-time communication
+
+---
+
+## 🎯 Why Should You Learn APIs?
+
+* AI models are accessed via APIs
+* Core component of modern backend systems
+* Essential for automation and integrations
+* Widely used in freelance and professional projects
+
+---
+
+## 🚀 Summary
+
+APIs:
+
+* Enable communication between systems
+* Simplify data exchange
+* Are fundamental to modern software development
+
+---
+
+This document is a beginner-friendly guide to understanding APIs and practicing with Python.
